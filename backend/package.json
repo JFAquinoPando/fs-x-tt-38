@@ -1,0 +1,19 @@
+{
+  "name": "backend-tt-38",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Una app para gestionar alumnos, esto es el backend que usaremos con MongoDB",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "correr": "node --watch index.js"
+  },
+  "author": "JFAquinoPando",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.1"
+  }
+}
