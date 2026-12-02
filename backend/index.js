@@ -5,32 +5,31 @@ import { conectarBD } from "./configuracion/bd.js";
 
 const app = express()
 loadEnvFile()
-const { PORT } = process.env
+const PORT = process.env.PORT || 3500
 
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
-
-
-try {
-    await conectarBD()
-    app.get("/", function (peticion, respuesta) {
-        respuesta.send(`Hola, debes ingresar a /alumnos para obtener el listado de los mismos`)
-    })
-    
-} catch (error) {
-    app.get("/", function (peticion, respuesta) {
-        respuesta.send(`Ahora tenemos un error con la BD`)
-    })
-}
 
 /* CRUD ---> Create | Read | Update | Delete */
 app.get("/alumnos", listar)
 app.get("/alumnos/:id", traerAlumno)
 app.post("/alumnos", crearAlumno)
 
+async function iniciarServidor() {
+    try {
+        await conectarBD()
 
-app.listen(PORT, function () {
-    console.log(`Hola, se está ejecutando la app en el puerto 3500, 
-        ingresa a http://localhost:${PORT}`);
+        app.get("/", function (peticion, respuesta) {
+            respuesta.send("Hola, debes ingresar a /alumnos para obtener el listado de los mismos")
+        })
 
-})
+        app.listen(PORT, function () {
+            console.log(`La app está ejecutándose en http://localhost:${PORT}`)
+        })
+    } catch (error) {
+        console.error("No se pudo iniciar el servidor:", error.message)
+        process.exitCode = 1
+    }
+}
+
+await iniciarServidor()

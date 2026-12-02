@@ -1,26 +1,25 @@
-import { connect } from "mongoose";
+import mongoose from "mongoose";
 import { loadEnvFile } from "node:process";
 
 loadEnvFile()
 
-const { MONGO_URI } = process.env
-
 export async function conectarBD() {
-    try {
-        await connect(`${MONGO_URI}`)
-        console.log("La conexión fue existosa, estamos en el puerto...");
-    } catch (error) {
-        console.error("Hemos tenido un error al conectarnos a la BASE:", error.message)
-        /* process.exit(1) */
+    const { MONGO_URI } = process.env
+
+    if (!MONGO_URI) {
+        throw new Error("Falta configurar la variable MONGO_URI")
     }
-    /* connect(`${MONGO_URI}`).then(
-        function (resultado){
-            console.log("La conexión fue existosa, estamos en el puerto:" , resultado.connections[0].port);
-        }
-    ).catch(
-        function (error) {
-            console.error("Hemos tenido un error al conectarnos a la BASE:", error.message)
-            process.exit(1)
-        }
-    ) */
+
+    if (mongoose.connection.readyState === 1) {
+        return mongoose.connection
+    }
+
+    try {
+        await mongoose.connect(MONGO_URI)
+        console.log("Conexión exitosa a MongoDB")
+        return mongoose.connection
+    } catch (error) {
+        console.error("Error al conectarse a MongoDB:", error.message)
+        throw error
+    }
 }

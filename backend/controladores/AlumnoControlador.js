@@ -1,10 +1,7 @@
-import mongoose from "mongoose";
 import { Alumno } from "./../models/alumno.js";
-import { conectarBD } from "../configuracion/bd.js";
 
 
 export async function listar(peticion, respuesta) {
-    await conectarBD()
     const datos = await Alumno.find({}).exec()
     console.log(datos);
     respuesta.send(datos)
