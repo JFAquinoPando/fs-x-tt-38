@@ -1,0 +1,90 @@
+[
+  {
+    "_id": "6b061261d38a3c7e1c9e5386",
+    "nombre": "Sebastián",
+    "edad": 18,
+    "sexo": "hombre",
+    "cursos": [
+      "Diseño G."
+    ]
+  },
+  {
+    "_id": "6b061261d38a3c7e1c9e5387",
+    "nombre": "Luis",
+    "edad": 32,
+    "sexo": "hombre",
+    "cursos": [
+      "Full Stack"
+    ]
+  },
+  {
+    "_id": "6b0612afd38a3c7e1c9e5388",
+    "nombre": "Fátima",
+    "edad": 25,
+    "exAlumno": true,
+    "sexo": "mujer",
+    "cursos": [
+      "Full Stack"
+    ]
+  },
+  {
+    "_id": "6b0612afd38a3c7e1c9e5389",
+    "nombre": "Marcos",
+    "sexo": "hombre",
+    "cursos": [
+      "Marketing"
+    ],
+    "edad": 27
+  },
+  {
+    "_id": "6b0612afd38a3c7e1c9e538a",
+    "nombre": "Guillermo",
+    "exAlumno": true,
+    "edad": 25,
+    "sexo": "hombre",
+    "cursos": [
+      "Full Stack"
+    ]
+  },
+  {
+    "_id": "6b0616dbd38a3c7e1c9e538b",
+    "nombre": "Alejandra",
+    "edad": 18,
+    "sexo": "mujer",
+    "cursos": [
+      "Full Stack",
+      "Marketing"
+    ]
+  },
+  {
+    "_id": "6b0616dbd38a3c7e1c9e538c",
+    "nombre": "Marylem",
+    "edad": 20,
+    "sexo": "mujer",
+    "cursos": [
+      "Full Stack"
+    ]
+  },
+  {
+    "_id": "6b061b48d38a3c7e1c9e538d",
+    "nombre": "Mario",
+    "edad": 18,
+    "sexo": "hombre",
+    "cursos": [
+      "Full Stack",
+      "Diseño G.",
+      "Ciberseguridad"
+    ]
+  },
+  {
+    "_id": "6b0f56d57cb061bf3fb13b91",
+    "nombre": "José",
+    "exAlumno": false,
+    "edad": 24,
+    "sexo": "hombre",
+    "cursos": [
+      "Full Stack"
+    ],
+    "__v": 0
+  }
+]

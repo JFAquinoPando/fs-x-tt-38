@@ -1,6 +1,7 @@
 import express from "express";
 import { loadEnvFile } from "node:process";
-import { listar, traerAlumno, crearAlumno } from "./controladores/AlumnoControlador.js";
+import { listar, traerAlumno, crearAlumno, borrarAlumno, borrarTodo, editarAlumno } 
+    from "./controladores/AlumnoControlador.js";
 import { conectarBD } from "./configuracion/bd.js";
 
 const app = express()
@@ -14,6 +15,9 @@ app.use(express.urlencoded({ extended: true }))
 app.get("/alumnos", listar)
 app.get("/alumnos/:id", traerAlumno)
 app.post("/alumnos", crearAlumno)
+app.delete("/alumnos/:id", borrarAlumno)
+app.delete("/alumnos", borrarTodo) // borrar a todos los alumnos
+app.put("/alumnos/:id", editarAlumno)
 
 async function iniciarServidor() {
     try {
