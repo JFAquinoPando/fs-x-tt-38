@@ -16,12 +16,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use(async (peticion, respuesta, next) => {
-    try {
-        await conectarBD();
-        next();
-    } catch (error) {
-        respuesta.status(500).json({ mensaje: "Error al conectar con la base de datos", error: error.message });
-    }
+    await conectarBD();
+    next();
 });
 
 const apiRouter = express.Router();
