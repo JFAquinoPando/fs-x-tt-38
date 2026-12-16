@@ -1,7 +1,10 @@
+import { existsSync } from "node:fs";
 import mongoose from "mongoose";
 import { loadEnvFile } from "node:process";
 
-loadEnvFile()
+if (existsSync(".env")) {
+    loadEnvFile();
+}
 
 export async function conectarBD() {
     const { MONGO_URI } = process.env

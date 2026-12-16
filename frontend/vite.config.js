@@ -14,7 +14,7 @@ export default defineConfig({
   ],
   server: {
     proxy: {
-      '/alumnos': {
+      '/api': {
         target: 'http://localhost:3500',
         changeOrigin: true,
       },

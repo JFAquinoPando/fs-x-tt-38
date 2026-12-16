@@ -1,4 +1,4 @@
-const BASE_URL = '/alumnos';
+const BASE_URL = '/api/alumnos';
 
 /**
  * Normalizes student form values into the payload expected by the backend.
