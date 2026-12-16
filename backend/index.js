@@ -12,6 +12,25 @@ if (existsSync(".env")) {
 const app = express();
 const PORT = process.env.PORT || 3500;
 
+app.use((peticion, respuesta, next) => {
+    const origin = peticion.headers.origin;
+    const allowedOrigins = process.env.CORS_ORIGINS
+        ? process.env.CORS_ORIGINS.split(",").map((o) => o.trim()).filter(Boolean)
+        : null;
+
+    if (!allowedOrigins || (origin && allowedOrigins.includes(origin))) {
+        respuesta.setHeader("Access-Control-Allow-Origin", origin || "*");
+    }
+    respuesta.setHeader("Vary", "Origin");
+    respuesta.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    respuesta.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+    if (peticion.method === "OPTIONS") {
+        return respuesta.sendStatus(204);
+    }
+    next();
+});
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
