@@ -1,4 +1,4 @@
-const BASE_URL = '/api/alumnos';
+const BASE_URL = 'https://fs-x-tt-38.vercel.app/api/alumnos';
 
 /**
  * Normalizes student form values into the payload expected by the backend.
